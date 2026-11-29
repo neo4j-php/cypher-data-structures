@@ -3,9 +3,6 @@
 ![Packagist Version](https://img.shields.io/packagist/v/syndesi/cypher-data-structures)
 ![Packagist Downloads](https://img.shields.io/packagist/dm/syndesi/cypher-data-structures)
 
-[![Test Coverage](https://api.codeclimate.com/v1/badges/3a6aef038839e5bb5b59/test_coverage)](https://codeclimate.com/github/Syndesi/cypher-data-structures/test_coverage)
-[![Maintainability](https://api.codeclimate.com/v1/badges/3a6aef038839e5bb5b59/maintainability)](https://codeclimate.com/github/Syndesi/cypher-data-structures/maintainability)
-
 # Syndesi's Cypher Data Structures
 
 This library provides basic data classes, so that working with Cypher based graph databases becomes easy.

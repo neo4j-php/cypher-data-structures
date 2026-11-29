@@ -27,11 +27,13 @@ class Relation implements RelationInterface
         return ToStringHelper::relationToString($this);
     }
 
+    #[\Override]
     public function getStartNode(): ?NodeInterface
     {
         return $this->startNode;
     }
 
+    #[\Override]
     public function setStartNode(?NodeInterface $node): self
     {
         $this->startNode = $node;
@@ -39,11 +41,13 @@ class Relation implements RelationInterface
         return $this;
     }
 
+    #[\Override]
     public function getEndNode(): ?NodeInterface
     {
         return $this->endNode;
     }
 
+    #[\Override]
     public function setEndNode(?NodeInterface $node): self
     {
         $this->endNode = $node;
@@ -51,11 +55,13 @@ class Relation implements RelationInterface
         return $this;
     }
 
+    #[\Override]
     public function getType(): ?string
     {
         return $this->type;
     }
 
+    #[\Override]
     public function setType(?string $type): self
     {
         $this->type = $type;
@@ -63,9 +69,10 @@ class Relation implements RelationInterface
         return $this;
     }
 
+    #[\Override]
     public function isEqualTo(mixed $element): bool
     {
-        if (!($element instanceof RelationInterface)) {
+        if (!$element instanceof RelationInterface) {
             return false;
         }
 

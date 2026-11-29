@@ -18,9 +18,10 @@ class RelationConstraint extends Constraint implements RelationConstraintInterfa
         return ToStringHelper::relationConstraintToString($this);
     }
 
+    #[\Override]
     public function isEqualTo(mixed $element): bool
     {
-        if (!($element instanceof RelationConstraintInterface)) {
+        if (!$element instanceof RelationConstraintInterface) {
             return false;
         }
 

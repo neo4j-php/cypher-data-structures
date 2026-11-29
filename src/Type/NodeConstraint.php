@@ -18,9 +18,10 @@ class NodeConstraint extends Constraint implements NodeConstraintInterface
         return ToStringHelper::nodeConstraintToString($this);
     }
 
+    #[\Override]
     public function isEqualTo(mixed $element): bool
     {
-        if (!($element instanceof NodeConstraintInterface)) {
+        if (!$element instanceof NodeConstraintInterface) {
             return false;
         }
 

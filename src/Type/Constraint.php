@@ -19,11 +19,13 @@ abstract class Constraint implements ConstraintInterface
 
     private ?string $for = null;
 
+    #[\Override]
     public function getName(): ?string
     {
         return $this->name;
     }
 
+    #[\Override]
     public function setName(?string $name): self
     {
         $this->name = $name;
@@ -31,11 +33,13 @@ abstract class Constraint implements ConstraintInterface
         return $this;
     }
 
+    #[\Override]
     public function getType(): ?string
     {
         return $this->type;
     }
 
+    #[\Override]
     public function setType(?string $type): self
     {
         $this->type = $type;
@@ -43,11 +47,13 @@ abstract class Constraint implements ConstraintInterface
         return $this;
     }
 
+    #[\Override]
     public function getFor(): ?string
     {
         return $this->for;
     }
 
+    #[\Override]
     public function setFor(?string $for): self
     {
         $this->for = $for;

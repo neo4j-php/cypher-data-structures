@@ -28,6 +28,7 @@ class Node implements NodeInterface
         return ToStringHelper::nodeToString($this);
     }
 
+    #[\Override]
     public function addLabel(string $label): self
     {
         $this->labels[$label] = null;
@@ -35,6 +36,7 @@ class Node implements NodeInterface
         return $this;
     }
 
+    #[\Override]
     public function addLabels(iterable $labels): self
     {
         foreach ($labels as $label) {
@@ -44,16 +46,19 @@ class Node implements NodeInterface
         return $this;
     }
 
+    #[\Override]
     public function hasLabel(string $label): bool
     {
         return array_key_exists($label, $this->labels);
     }
 
+    #[\Override]
     public function getLabels(): array
     {
         return array_keys($this->labels);
     }
 
+    #[\Override]
     public function removeLabel(string $label): self
     {
         unset($this->labels[$label]);
@@ -61,6 +66,7 @@ class Node implements NodeInterface
         return $this;
     }
 
+    #[\Override]
     public function removeLabels(): self
     {
         $this->labels = [];
@@ -71,6 +77,7 @@ class Node implements NodeInterface
     /**
      * @throws InvalidArgumentException
      */
+    #[\Override]
     public function addRelation(RelationInterface $relation): self
     {
         $startNode = $relation->getStartNode();
@@ -101,6 +108,7 @@ class Node implements NodeInterface
      *
      * @throws InvalidArgumentException
      */
+    #[\Override]
     public function addRelations(iterable $relations): self
     {
         foreach ($relations as $relation) {
@@ -113,6 +121,7 @@ class Node implements NodeInterface
     /**
      * @throws InvalidArgumentException
      */
+    #[\Override]
     public function hasRelation(RelationInterface $relation): bool
     {
         $relationIdentifyingString = ToStringHelper::relationToString($relation, identifying: true);
@@ -128,11 +137,13 @@ class Node implements NodeInterface
     /**
      * @return RelationInterface[]
      */
+    #[\Override]
     public function getRelations(): array
     {
         return $this->relations;
     }
 
+    #[\Override]
     public function removeRelation(RelationInterface $relation): self
     {
         $relationIdentifyingString = ToStringHelper::relationToString($relation, identifying: true);
@@ -145,6 +156,7 @@ class Node implements NodeInterface
         return $this;
     }
 
+    #[\Override]
     public function removeRelations(): self
     {
         $this->relations = [];
@@ -152,9 +164,10 @@ class Node implements NodeInterface
         return $this;
     }
 
+    #[\Override]
     public function isEqualTo(mixed $element): bool
     {
-        if (!($element instanceof NodeInterface)) {
+        if (!$element instanceof NodeInterface) {
             return false;
         }
 
