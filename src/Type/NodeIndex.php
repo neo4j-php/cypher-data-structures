@@ -18,9 +18,10 @@ class NodeIndex extends Index implements NodeIndexInterface
         return ToStringHelper::nodeIndexToString($this);
     }
 
+    #[\Override]
     public function isEqualTo(mixed $element): bool
     {
-        if (!($element instanceof NodeIndexInterface)) {
+        if (!$element instanceof NodeIndexInterface) {
             return false;
         }
 

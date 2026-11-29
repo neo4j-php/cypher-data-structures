@@ -18,9 +18,10 @@ class RelationIndex extends Index implements RelationIndexInterface
         return ToStringHelper::relationIndexToString($this);
     }
 
+    #[\Override]
     public function isEqualTo(mixed $element): bool
     {
-        if (!($element instanceof RelationIndexInterface)) {
+        if (!$element instanceof RelationIndexInterface) {
             return false;
         }
 
